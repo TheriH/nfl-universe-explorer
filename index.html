@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 NFL Playoff Odds &amp; Universe Explorer</title>
+  <link rel="stylesheet" href="style.css">
+<script src="plotly.min.js"></script>
+
+
+</head>
+<body>
+  <div class="container">
+
+    <header class="article-header">
+      <div class="kicker">SPORTS ANALYTICS • MONTE CARLO MODEL</div>
+      <h1>2026 NFL Playoff Simulator &amp; Universe Explorer</h1>
+      <p class="subtitle">Simulate the 2026 NFL season and explore the possible playoff scenarios for each team.</p>
+
+      <div class="status-bar" id="status-bar">
+        <span class="status-dot"></span>
+        <span id="meta-info">Loading model pipeline data...</span>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Aggregate Playoff Probabilities</h2>
+        <p class="section-desc">Top 16 teams ranked by percentage of simulations finishing in a playoff spot (Top 14 overall).</p>
+      </div>
+      <div id="odds-chart" class="chart-box"></div>
+    </section>
+
+    <section class="card universe-card">
+      <div class="universe-top">
+        <div>
+          <h2>Draw a Random Universe</h2>
+          <p class="section-desc">Pull one complete, simulated regular-season outcome from our Monte Carlo runs.</p>
+        </div>
+        <button id="draw-btn" class="primary-btn">🎲 Draw Another Universe</button>
+      </div>
+
+      <!-- Universe Headline Banner -->
+      <div class="universe-banner">
+        <div class="universe-badge" id="universe-id">Universe #—</div>
+        <div class="universe-summary" id="universe-headline">Click the button to simulate a timeline...</div>
+      </div>
+
+      <div class="universe-grid">
+        <div>
+          <h3>AFC Playoff Field</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Seed</th>
+                <th>Team</th>
+                <th>Record</th>
+                <th>Elo</th>
+              </tr>
+            </thead>
+            <tbody id="afc-body"></tbody>
+          </table>
+        </div>
+
+        <div>
+          <h3>NFC Playoff Field</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Seed</th>
+                <th>Team</th>
+                <th>Record</th>
+                <th>Elo</th>
+              </tr>
+            </thead>
+            <tbody id="nfc-body"></tbody>
+          </table>
+        </div>
+
+        <div>
+          <h3>Biggest Upsets in Timeline</h3>
+          <p class="mini-note">Underdog wins (&lt;40% pre-game odds):</p>
+          <ul id="upsets-list" class="upsets-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Methodology & AI Transparency Footer -->
+    <footer class="methodology">
+      <h3>Model Methodology &amp; Pipeline Notes</h3>
+      <p>
+        <strong>Elo Ratings:</strong> Every team starts at 1500 Elo and updates after each completed 2026 game using a FiveThirtyEight-style Margin-of-Victory multiplier and a +48 Elo (~2.5-point) home-field advantage. Inside each Monte Carlo simulation, team ratings update dynamically week-by-week.
+      </p>
+      <p>
+        <strong>How AI Was Used:</strong> A Python pipeline fetches live schedule data from <code>nflverse</code>, validates row counts via automated assertions, and exports lightweight JSON payloads. AI tools were used to scaffold the responsive CSS grid and Plotly layout, while all Elo math, data sanity checks, and simulation logic were written and verified manually.
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
